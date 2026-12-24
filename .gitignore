@@ -1,0 +1,11 @@
+node_modules/
+web-ext-artifacts/
+dist/*
+!dist/youtube-mpv.xpi
+*.xpi
+!dist/youtube-mpv.xpi
+__pycache__/
+*.pyc
+.DS_Store
+*.swp
+.env

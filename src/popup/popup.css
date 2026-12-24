@@ -1,0 +1,76 @@
+body {
+  width: 340px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.warning {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  background: var(--panel);
+  font-size: 12px;
+}
+
+.warning .muted {
+  color: var(--muted);
+}
+
+.host {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+
+#videoLine {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.full {
+  width: 100%;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.option input {
+  margin-top: 3px;
+  flex: none;
+}
+
+.option .muted {
+  font-size: 11px;
+}
+
+.note {
+  font-size: 11px;
+  min-height: 0;
+}
+
+.note:empty {
+  display: none;
+}
+
+footer {
+  font-size: 12px;
+}

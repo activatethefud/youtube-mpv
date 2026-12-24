@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube → mpv</title>
+    <link rel="stylesheet" href="../ui/common.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="row spread">
+      <h1>YouTube → mpv</h1>
+      <span id="hostPill" class="pill">…</span>
+    </header>
+
+    <div id="hostWarning" class="warning hidden">
+      <span id="hostWarningText"></span>
+      <span class="muted">Run <code>python3 native-host/install.py</code> in the project, then reload the add-on.</span>
+    </div>
+
+    <section class="card">
+      <h2>This page</h2>
+      <div id="pageHost" class="host">—</div>
+      <div id="videoLine" class="muted">Not a YouTube video page.</div>
+      <button id="openCurrentBtn" type="button" class="primary full" disabled>Open in mpv</button>
+    </section>
+
+    <section class="card settings">
+      <label class="option" for="enabledToggle">
+        <span>
+          <strong>Open YouTube links in mpv</strong><br />
+          <span class="muted">Left-click (and middle-click) video links on any site</span>
+        </span>
+        <input id="enabledToggle" type="checkbox" checked />
+      </label>
+      <label class="option" for="ytToggle">
+        <span>
+          <strong>Also on youtube.com</strong><br />
+          <span class="muted">Intercept links inside YouTube itself</span>
+        </span>
+        <input id="ytToggle" type="checkbox" checked />
+      </label>
+    </section>
+
+    <div id="actionNote" class="note muted" role="status"></div>
+
+    <footer class="row spread">
+      <a href="#" id="optionsLink">Options</a>
+      <span id="qualityLabel" class="muted"></span>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

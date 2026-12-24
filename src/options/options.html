@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube → mpv — Options</title>
+    <link rel="stylesheet" href="../ui/common.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>YouTube → mpv</h1>
+      <span id="hostPill" class="pill">…</span>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Native host</h2>
+        <div id="hostBox" class="host-box"></div>
+        <div id="hostHelp" class="muted">
+          Install or update the native messaging host with:
+          <code>python3 native-host/install.py</code>
+          (installs manifests for Firefox and LibreWolf). After installing, reload the add-on or restart the
+          browser.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Link interception</h2>
+        <label class="setting-row" for="enabledToggle">
+          <span>
+            <strong>Open YouTube links in mpv when clicked</strong><br />
+            <span class="muted">
+              Intercepts plain left-click and middle-click on video links on any website (Ctrl/Shift/Alt/Meta
+              clicks are left to the browser).
+            </span>
+          </span>
+          <input id="enabledToggle" type="checkbox" />
+        </label>
+        <label class="setting-row" for="ytToggle">
+          <span>
+            <strong>Also intercept links on youtube.com</strong><br />
+            <span class="muted">When off, YouTube's own site behaves normally; links elsewhere still open in mpv.</span>
+          </span>
+          <input id="ytToggle" type="checkbox" />
+        </label>
+        <p class="muted">
+          A right-click context menu item <strong>Open link in mpv</strong> on YouTube links is always available,
+          even when auto-interception is off.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Playback</h2>
+        <div class="setting-row">
+          <label for="qualitySelect">
+            <strong>Maximum video quality</strong><br />
+            <span class="muted">Passed to yt-dlp via mpv's <code>--ytdl-format</code>.</span>
+          </label>
+          <select id="qualitySelect">
+            <option value="best">Best available</option>
+            <option value="1080">Up to 1080p</option>
+            <option value="720">Up to 720p</option>
+            <option value="480">Up to 480p</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="cookiesSelect">
+            <strong>Cookies from browser</strong><br />
+            <span class="muted">Optional: lets yt-dlp use your browser cookies (members-only, age-gated, higher quality). Off by default.</span>
+          </label>
+          <select id="cookiesSelect">
+            <option value="none">None</option>
+            <option value="firefox">Firefox</option>
+            <option value="librewolf">LibreWolf</option>
+            <option value="chromium">Chromium</option>
+            <option value="brave">Brave</option>
+          </select>
+        </div>
+        <p class="muted">
+          Privacy note: passing browser cookies to yt-dlp gives the local mpv process access to your logged-in
+          session for the selected browser. Leave it on <em>None</em> unless you need it.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>How it works</h2>
+        <ul class="bullets">
+          <li>A content script catches clicks on YouTube video links and sends a canonical, tracking-free URL.</li>
+          <li>The background page talks to the local native host over Native Messaging.</li>
+          <li>The host validates the URL and either queues it into a running mpv via its IPC socket or starts a new <code>mpv</code> process.</li>
+          <li>No network requests are made by the extension itself, and no data is sent anywhere.</li>
+        </ul>
+      </section>
+
+      <div id="actionNote" class="note muted" role="status"></div>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

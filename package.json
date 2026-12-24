@@ -1,0 +1,16 @@
+{
+  "name": "youtube-mpv",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Firefox-family extension + native host that opens YouTube links directly in mpv",
+  "scripts": {
+    "test": "npm run test:js && npm run test:py",
+    "test:js": "node --test tests/*.test.js",
+    "test:py": "python3 -m unittest discover -s native-host -p 'test_*.py'",
+    "lint": "npx --yes web-ext@latest lint --source-dir . --output text --ignore-files \"docs/**\" \"tests/**\" \"tools/**\" \"scripts/**\" \"native-host/**\" \".github/**\" \"README.md\" \"AGENTS.md\" \"package.json\" \"package-lock.json\" \".gitignore\" \"dist/**\" \"web-ext-artifacts/**\"",
+    "build": "./scripts/build-xpi.sh",
+    "icons": "node tools/make-icons.mjs",
+    "screenshots": "node tools/take-screenshots.mjs"
+  }
+}
