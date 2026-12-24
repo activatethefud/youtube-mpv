@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests (Node + Python)
+        run: npm test
+      - name: Lint extension
+        run: npm run lint
+      - name: Build xpi
+        run: ./scripts/build-xpi.sh
+      - name: Upload xpi artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-mpv-xpi
+          path: dist/youtube-mpv.xpi
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build xpi
+        run: ./scripts/build-xpi.sh
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "YouTube → mpv ${TAG#v}" \
+              --notes "Built from ${GITHUB_SHA}. Unsigned until AMO review; see the README install section."
+          gh release upload "$TAG" dist/youtube-mpv.xpi --clobber

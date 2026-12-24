@@ -45,6 +45,11 @@ you click them.
 
 ## Install
 
+**→ [Download `youtube-mpv.xpi` from the repo](https://github.com/activatethefud/youtube-mpv/raw/main/dist/youtube-mpv.xpi)** · **→ [Latest release](https://github.com/activatethefud/youtube-mpv/releases/latest/download/youtube-mpv.xpi)**
+
+> [!WARNING]
+> The extension is **unsigned** (not on AMO yet). Standard Firefox Release and Beta refuse to install it persistently. Use **LibreWolf** (recommended; honours `xpinstall.signatures.required = false`), or Firefox ESR ≥ 142 / Developer Edition / Nightly with that same preference. Firefox Release/Beta can only load it temporarily via `about:debugging` (removed on restart).
+
 ### 1. Install the native host
 
 From the repo root:
@@ -72,9 +77,7 @@ options pages show **Host missing** with a reminder when it is not set up.
 npm run build        # → dist/youtube-mpv.xpi
 ```
 
-The extension is **unsigned** (not published on AMO), so standard Firefox
-Release and Beta refuse to install it persistently. Use **LibreWolf**
-(recommended):
+Install using **LibreWolf** (recommended):
 
 1. In LibreWolf open `about:config` and set `xpinstall.signatures.required` to
    `false`, then restart.
